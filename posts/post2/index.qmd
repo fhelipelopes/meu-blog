@@ -1,0 +1,22 @@
+---
+title: "Frota de Onibus"
+format: html
+jupyter: python3
+---
+
+# Exemplo de gráfico
+
+Aqui está um gráfico gerado com Python e matplotlib:
+
+```
+import matplotlib.pyplot as plt
+import numpy as np
+
+x = np.linspace(0, 10, 200)
+y = np.sin(x)
+
+plt.figure()
+plt.plot(x, y)
+plt.title("Seno")
+plt.show()
+```

@@ -1,0 +1,58 @@
+---
+title: "Cotação "
+author: "Harlow Malloc"
+date: "2025-11-19"
+categories: [news, code, analysis]
+image: "image.jpg"
+jupyter: python3
+---
+
+This is a post with executable code.
+
+```
+import requests
+import calendar
+from datetime import datetime
+import plotly.express as px
+import pandas as pd
+
+def cotacao_dolar_periodo(mes_ano):
+    first_date = datetime.strptime(mes_ano, "%m%Y")
+
+    last_day = calendar.monthrange(first_date.year, first_date.month)[1]
+    last_date = first_date.replace(day=last_day)
+
+    data_inicial = first_date.strftime("%m-%d-%Y")
+    data_final = last_date.strftime("%m-%d-%Y")
+
+    print(f"Buscando cotações de {data_inicial} até {data_final}...")
+
+    url = (
+        f"https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/"
+        f"CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?"
+        f"@dataInicial='{data_inicial}'&@dataFinalCotacao='{data_final}'&$top=10000&$format=json"
+    )
+ 
+    response = requests.get(url)
+    dados = response.json()['value']
+
+    df = pd.DataFrame(dados)
+
+    if df.empty:
+        print("⚠️ Nenhum dado encontrado para este período.")
+        return
+
+    df['dataHoraCotacao'] = pd.to_datetime(df['dataHoraCotacao'])
+
+    fig = px.line(
+        df,
+        x='dataHoraCotacao',
+        y='cotacaoVenda',
+        title=f"Cotação do Dólar - {first_date.strftime('%B/%Y')}",
+        labels={'dataHoraCotacao': 'Data', 'cotacaoVenda': 'Valor do Dólar (R$)'}
+    )
+
+    fig.show()
+
+cotacao_dolar_periodo("062007")  # 2021-08-01 / 2021-08-01
+```

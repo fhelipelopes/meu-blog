@@ -1,0 +1,12 @@
+{
+  "hash": "ea701351fa6b9b2bcdd668c87d14987e",
+  "result": {
+    "engine": "jupyter",
+    "markdown": "---\ntitle: \"Primeiro post com Python\"\nformat: html\njupyter: python3\n---\n\n# Exemplo de gráfico\n\nAqui está um gráfico gerado com Python e matplotlib:\n\n::: {#c66363a4 .cell execution_count=1}\n``` {.python .cell-code}\nimport matplotlib.pyplot as plt\nimport numpy as np\n\nx = np.linspace(0, 10, 200)\ny = np.sin(x)\n\nplt.figure()\nplt.plot(x, y)\nplt.title(\"Seno\")\nplt.show()\n```\n\n::: {.cell-output .cell-output-display}\n![](index_files/figure-html/cell-2-output-1.png){width=590 height=431}\n:::\n:::\n\n\n",
+    "supporting": [
+      "index_files"
+    ],
+    "filters": [],
+    "includes": {}
+  }
+}

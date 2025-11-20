@@ -1,0 +1,55 @@
+---
+title: "Regressão Linear"
+author: "Harlow Malloc"
+date: "2025-11-19"
+categories: [news, code, analysis]
+image: "image.jpg"
+---
+
+This is a post with executable code.
+
+```
+import numpy as np
+import pandas as pd
+from plotnine import ggplot, aes, geom_point, geom_abline
+
+X = arquivo = open("X.txt", "r")
+X = []
+while True:
+  linha = arquivo.readline()
+  if not linha:
+    break
+  X.append(linha.rstrip("\n"))
+arquivo.close()
+
+y = arquivo = open("Y.txt", "r")
+Y = []
+while True:
+  linha = arquivo.readline()
+  if not linha:
+    break
+  Y.append(linha.rstrip("\n"))
+arquivo.close()("y.txt")
+
+X_design = np.column_stack((np.ones(len(X)), X))
+
+beta = np.linalg.inv(X_design.T @ X_design) @ (X_design.T @ y)
+
+a = beta[0]
+b = beta[1]
+
+print("a =", a)
+print("b =", b)
+
+df = pd.DataFrame({"x": X, "y": y})
+
+plot = (
+    ggplot(df, aes("x", "y"))
+    + geom_point()
+    + geom_abline(intercept=a, slope=b)
+)
+
+plot.save("grafico.png")
+
+print("Gráfico salvo como grafico.png")
+```
